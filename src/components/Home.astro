@@ -1,0 +1,9 @@
+---
+import { intro } from '../data/site';
+---
+<section id="home" data-page="home">
+<p id="cap"><a href="https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/">the cosmic cliffs, by nasa, esa, csa, stsci</a></p>
+<div class="col">
+<h1>hi, i’m <button id="star" aria-expanded="false" aria-controls="means">stella</button> migmar.<span id="means"><span>(latin for star)</span></span></h1>
+{intro.map((text) => <p set:html={text} />)}
+</div></section>

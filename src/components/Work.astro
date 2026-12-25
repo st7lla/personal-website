@@ -1,0 +1,8 @@
+---
+import { work } from '../data/work';
+---
+<section id="work" data-page="work" hidden><div class="col">
+{work.map((job, i) => (
+  <details name="w" open={i === 0}><summary><b>{job.name}</b><span>{job.role}</span><i></i></summary><p>{job.about}</p></details>
+))}
+</div></section>
