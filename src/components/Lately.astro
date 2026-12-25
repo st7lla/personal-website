@@ -1,0 +1,15 @@
+---
+import { constellation, stars } from '../data/lately';
+---
+<section id="lately" data-page="lately" hidden><div class="col">
+<div id="sky" role="tablist" aria-label="lately">{stars.map((s, i) => (
+  <button type="button" role="tab" class={s.label} style={`left:${s.u * 100}%;top:${s.v * 100}%`} aria-controls={`n-${s.id}`} aria-selected={i === 0 ? 'true' : 'false'}><span>{s.name}</span></button>
+))}</div>
+<p id="dog">{constellation}</p>
+<div class="side">
+{stars.map((s, i) => (
+  <div class="note" id={`n-${s.id}`} role="tabpanel" hidden={i !== 0}><small>{s.star}</small>{s.photo
+    ? <canvas id="shot" width="640" height="729" role="img" aria-label="Claude, a red and white Pembroke Welsh corgi, grinning up at the camera with his tongue out beside a planter of pink mums"></canvas>
+    : <h2>{s.name}</h2>}<p set:html={s.note} /></div>
+))}
+</div></div></section>
